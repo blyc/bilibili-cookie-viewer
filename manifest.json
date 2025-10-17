@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Bilibili Cookie 查看器",
+  "version": "1.0.1",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "查看 Bilibili Cookie"
+  },
+  "description": "查看 Bilibili 开发必要的 Cookie",
+  "icons": {
+    "16": "icon/icon16.png",
+    "48": "icon/icon48.png",
+    "128": "icon/icon128.png"
+  },
+
+  "permissions": ["cookies"],
+  "host_permissions": [
+    "https://*.bilibili.com/*",
+    "http://*.bilibili.com/*"
+  ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>Bilibili Cookie 查看器</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="container">
+    <h2>Bilibili Cookie</h2>
+
+    <!-- 顶部按钮：纯文字 -->
+    <div class="toolbar">
+        <button id="refresh-btn" class="btn">🔄 刷新</button>
+        <button id="copy-all-btn" class="btn">📋 复制全部</button>
+        <button id="copy-json-btn" class="btn">📋 复制JSON</button>
+    </div>
+
+    <div id="table-container" class="table-container">
+        <table id="cookie-table">
+            <thead>
+            <tr>
+                <th>Key</th>
+                <th>Value</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+        </table>
+    </div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
+
