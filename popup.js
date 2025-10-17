@@ -12,15 +12,18 @@ async function fetchUniqueCookies() {
     const cookieLists = await Promise.all(allPromises);
     const allCookies = cookieLists.flat();
 
-    // 按 key 去重（只保留第一个）
-    const cookieMap = new Map();
+    // 去重：只保留第一个出现的 key
+    const seen = new Set();
+    const uniqueCookies = [];
     for (const cookie of allCookies) {
-        if (!cookieMap.has(cookie.name)) {
-            cookieMap.set(cookie.name, cookie);
+        if (!seen.has(cookie.name)) {
+            seen.add(cookie.name);
+            uniqueCookies.push(cookie);
         }
     }
 
-    return cookieMap;
+    const cookieMap = new Map(uniqueCookies.map(c => [c.name, c]));
+    return { cookieMap, uniqueCookies }; // ← 同时返回
 }
 
 // 渲染表格（只显示 REQUIRED_KEYS）
@@ -80,10 +83,36 @@ function buildJsonString(cookieMap) {
 
 // 主加载逻辑
 async function loadCookies() {
-    const cookieMap = await fetchUniqueCookies();
+    const { cookieMap, uniqueCookies } = await fetchUniqueCookies(); // ← 解构
     renderTable(cookieMap);
 
-    // 绑定复制 JSON 按钮
+    // 绑定 复制全部 按钮
+    document.getElementById('copy-all-btn').onclick = async () => {
+        if (uniqueCookies.length === 0) {
+            alert('未获取到任何 Cookie');
+            return;
+        }
+        // 格式：key1=value1 key2=value2 key3=value3 ...
+        const text = uniqueCookies
+            .map(c => `${c.name}=${c.value}`)
+            .join('; '); // 单行，空格分隔
+
+        try {
+            await navigator.clipboard.writeText(text);
+            const btn = document.getElementById('copy-all-btn');
+            const original = btn.textContent;
+            btn.textContent = '已复制';
+            btn.disabled = true;
+            setTimeout(function () {
+                btn.disabled = false;
+                return btn.textContent = original;
+            }, 1000);
+        } catch (err) {
+            alert('复制失败，请允许剪贴板权限');
+        }
+    };
+
+    // 绑定 复制JSON 按钮
     document.getElementById('copy-json-btn').onclick = async () => {
         const jsonStr = buildJsonString(cookieMap);
         try {
@@ -91,7 +120,11 @@ async function loadCookies() {
             const btn = document.getElementById('copy-json-btn');
             const original = btn.textContent;
             btn.textContent = '已复制';
-            setTimeout(() => btn.textContent = original, 1000);
+            btn.disabled = true;
+            setTimeout(function () {
+                btn.disabled = false;
+                return btn.textContent = original;
+            }, 1000);
         } catch (err) {
             alert('复制失败，请允许剪贴板权限');
         }
