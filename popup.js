@@ -135,4 +135,29 @@ async function loadCookies() {
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('refresh-btn').onclick = loadCookies;
     loadCookies();
+
+    // 首次安装自动显示帮助
+    const hasShownHelp = localStorage.getItem('hasShownHelp');
+    if (!hasShownHelp) {
+        setTimeout(() => {
+            document.getElementById('help-overlay').classList.add('active');
+        }, 300); // 小延迟确保 DOM 渲染完成
+        localStorage.setItem('hasShownHelp', 'true');
+    }
+
+    // 帮助按钮交互
+    document.getElementById('help-btn').onclick = () => {
+        document.getElementById('help-overlay').classList.add('active');
+    };
+
+    document.getElementById('close-help').onclick = () => {
+        document.getElementById('help-overlay').classList.remove('active');
+    };
+
+    // 点击遮罩外区域关闭
+    document.getElementById('help-overlay').onclick = (e) => {
+        if (e.target === e.currentTarget) {
+            e.currentTarget.classList.remove('active');
+        }
+    };
 });

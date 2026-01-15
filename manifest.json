@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Bilibili Cookie 查看器",
-  "version": "1.0.1",
+  "version": "1.0.2",
 
   "action": {
     "default_popup": "popup.html",

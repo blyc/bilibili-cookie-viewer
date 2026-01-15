@@ -107,3 +107,88 @@ td:nth-child(2) {
 .copy-btn.copied {
     background: #4caf50;
 }
+
+/* 帮助按钮 - 右上角圆形问号 */
+.help-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ff6699;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    user-select: none;
+}
+
+/* 帮助遮罩层 */
+.help-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 20;
+}
+
+.help-overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 帮助内容框 */
+.help-content {
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    max-width: 360px;
+    width: 90%;
+    font-size: 12px;
+    line-height: 1.5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.help-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.help-header h3 {
+    margin: 0;
+    font-size: 14px;
+    color: #ff6699;
+}
+
+.close-btn {
+    font-size: 20px;
+    cursor: pointer;
+    color: #999;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.help-content ul {
+    padding-left: 20px;
+    margin: 8px 0;
+}
+
+.help-content code {
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: monospace;
+}
